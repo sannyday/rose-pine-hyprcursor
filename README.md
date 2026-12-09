@@ -1,110 +1,94 @@
-# rose-pine-hyprcursor
+# rose-pine-hyprcursor — love / blue
 
-![AUR Version](https://img.shields.io/aur/version/rose-pine-hyprcursor?style=for-the-badge&logo=archlinux&logoColor=white&labelColor=black&color=black)
-![AUR Maintainer](https://img.shields.io/aur/maintainer/rose-pine-hyprcursor?style=for-the-badge&labelColor=black&color=black)
-![AUR Last Modified](https://img.shields.io/aur/last-modified/rose-pine-hyprcursor?style=for-the-badge&labelColor=black&color=black)
+A personal recolour of [rose-pine-hyprcursor](https://github.com/ndom91/rose-pine-hyprcursor):
+the dark BreezeX cursor set repainted in Rosé Pine's *love* pink with a blue
+rim.
 
-![Cursor showcase](https://github.com/rose-pine/cursor/assets/44733677/0c4f6823-48d5-4ec1-8e1c-201b22463ea1)
+- **Body:** `#EB6F92` (Rosé Pine *love*)
+- **Rim:** `#57B5FF`
+- Built at **32 px** — the rims are thin, so larger sizes look smoother
 
-> [!NOTE]
-> This only includes [the "dark" version](https://github.com/rose-pine/cursor#gallery) of the original Rose Pine BreezeX cursor theme. The uncompressed cursor SVG's are included in the `hyprcursor_uncompressed` directory if you want to make any changes to the SVG's.
+![Cursor showcase](assets/preview.png)
 
-This is a [Rose Pine](https://github.com/rose-pine/cursor) remix of the original [BreezeX](https://github.com/ful1e5/BreezeX_Cursor) cursor theme. Then repackaged again for use with Hyprland's new [Hyprcursor format](https://blog.vaxry.net/articles/2024-cursors).
+## Installation
 
-## 🏗️ Installation
-
-> **Only useable with Hyprland with the new [Hyprcursor](https://github.com/hyprwm/hyprcursor) packaging format**
+> Only usable with Hyprland's [Hyprcursor](https://github.com/hyprwm/hyprcursor)
+> format.
 
 ### Manual
 
-1. Extract to `~/.local/share/icons`
-
-### Arch
-
-1. Install from the [AUR](https://aur.archlinux.org/packages/rose-pine-hyprcursor)
-
-```bash
-yay -S rose-pine-hyprcursor
+```sh
+git clone https://github.com/sannyday/rose-pine-hyprcursor.git
+mkdir -p ~/.local/share/icons
+cp -r rose-pine-hyprcursor ~/.local/share/icons/rose-pine-hyprcursor-love-blue
+# or extract a release archive into ~/.local/share/icons
 ```
+
+Then point Hyprland at it:
+
+```sh
+export HYPRCURSOR_THEME="rose-pine-hyprcursor-love-blue"
+export HYPRCURSOR_SIZE=32
+```
+
+Put those in your session environment (for UWSM: `~/.config/uwsm/env`) and
+restart Hyprland. To try it without logging out:
+
+```sh
+hyprctl setcursor rose-pine-hyprcursor-love-blue 32
+```
+
+Hyprland caches cursors by name: after replacing the files in place, use a new
+directory name or restart Hyprland, otherwise `setcursor` keeps serving the old
+raster.
 
 ### Nix
 
-1. Add us to your `flake.nix` inputs
-
 ```nix
 {
-  description = "Laptop Machine Flake";
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-23.11";
-    unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    hyprland.url = "github:hyprwm/hyprland?ref=v0.36.0";
-
-    rose-pine-hyprcursor = {
-      url = "github:ndom91/rose-pine-hyprcursor";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.hyprlang.follows = "hyprland/hyprlang";
-    };
-  };
-  outputs = { self, unstable, nixpkgs, ... } @inputs: {
-  nixosConfigurations = {
-    laptop01 = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/laptop01/configuration.nix
-      ];
-    };
-  };
-}
-```
-
-2. Install the package in your `configuration.nix`
-
-```nix
+  inputs.rose-pine-hyprcursor.url = "github:sannyday/rose-pine-hyprcursor";
+  # ...
   environment.systemPackages = [
     inputs.rose-pine-hyprcursor.packages.${pkgs.system}.default
   ];
-```
-
-## ⚒️ Usage
-
-Add the `HYPRCURSOR_THEME` environment variable to your `hyprland` config
-
-```
-env = HYPRCURSOR_THEME,rose-pine-hyprcursor
-```
-
-## 🛟 Troubleshooting
-
-1. If the theme isn't loading for whatever reason, make sure it is available in one of the valid icon paths, for example:
-
-- `/usr/share/icons/rose-pine-hyprcursor`
-- `~/.local/share/icons/rose-pine-hyprcursor`
-
-2. You can also [enable `debug` logging](https://wiki.hyprland.org/Configuring/Variables/#debug) in Hyprland to see if there's any helpful information there
-
-```hyprlang
-debug {
-  disable_logs = false
 }
 ```
 
-Or with Nix
+The package installs to `share/icons/rose-pine-hyprcursor-love-blue` and sets
+`HYPRCURSOR_THEME` to the same name.
 
-```nix
-hyprland.override {
-  debug = true;
-};
+## Rebuilding
+
+The editable sources live in `hyprcursors_uncompressed/`: one directory per
+cursor, containing the SVG and a `meta.hl` with hotspot, size and overrides.
+`hyprcursor-util --create` expects a working state with `manifest.hl` at the
+root and the cursor directories under the declared `cursors_directory`
+(`hyprcursors`), and the output parent must already exist:
+
+```sh
+mkdir -p /tmp/rp/src/hyprcursors /tmp/rp/out
+cp -a hyprcursors_uncompressed/. /tmp/rp/src/hyprcursors/
+rm -f /tmp/rp/src/hyprcursors/zipup.sh
+cp manifest.hl /tmp/rp/src/
+hyprcursor-util --create /tmp/rp/src --output /tmp/rp/out
+cp -a /tmp/rp/out/theme_rose-pine-hyprcursor-love-blue/hyprcursors/. hyprcursors/
 ```
 
-## 🤝 Contributing
+Colours come from two hex values in the SVGs (`#191724` body, `#E0DEF4` rim
+upstream); this fork swaps them with:
 
-Open to all contributions!
+```sh
+find hyprcursors_uncompressed -name '*.svg' -print0 | xargs -0 sed -i \
+  -e 's/#191724/#EB6F92/gI' -e 's/#E0DEF4/#57B5FF/gI'
+```
 
-This is originally based upon the work in the following two repositories.
+## Credits
 
-- https://github.com/ful1e5/BreezeX_Cursor
-- https://github.com/rose-pine/cursor
+Originally based on [BreezeX_Cursor](https://github.com/ful1e5/BreezeX_Cursor)
+by ful1e5 and the [Rose Pine cursor](https://github.com/rose-pine/cursor) work,
+packaged for Hyprcursor by [ndom91](https://github.com/ndom91/rose-pine-hyprcursor).
+This fork only changes colours and packaging.
 
-## 📝 License
+## License
 
-MIT
+GPL-3.0, following the upstream `LICENSE` file.

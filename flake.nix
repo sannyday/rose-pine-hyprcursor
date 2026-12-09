@@ -1,5 +1,5 @@
 {
-  description = "Rose Pine themed BreezeX Cursor for Hyprcursor";
+  description = "Rose Pine love/blue BreezeX Cursor for Hyprcursor";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -19,7 +19,7 @@
       {
         packages.default = pkgs.callPackage ./nix/default.nix { nixpkgs = pkgs; };
         environment.variables = {
-          HYPRCURSOR_THEME = "rose-pine-hyprcursor";
+          HYPRCURSOR_THEME = "rose-pine-hyprcursor-love-blue";
         };
 
         formatter = nixpkgs.${system}.nixpkgs-fmt;
