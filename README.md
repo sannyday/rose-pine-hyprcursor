@@ -19,9 +19,9 @@ rim.
 
 ```sh
 git clone https://github.com/sannyday/rose-pine-hyprcursor.git
-mkdir -p ~/.local/share/icons
-cp -r rose-pine-hyprcursor ~/.local/share/icons/rose-pine-hyprcursor-love-blue
-# or extract a release archive into ~/.local/share/icons
+mkdir -p ~/.local/share/icons/rose-pine-hyprcursor-love-blue
+cp -r rose-pine-hyprcursor/manifest.hl rose-pine-hyprcursor/hyprcursors \
+  ~/.local/share/icons/rose-pine-hyprcursor-love-blue/
 ```
 
 Then point Hyprland at it:
@@ -54,8 +54,9 @@ raster.
 }
 ```
 
-The package installs to `share/icons/rose-pine-hyprcursor-love-blue` and sets
-`HYPRCURSOR_THEME` to the same name.
+The package installs to `share/icons/rose-pine-hyprcursor-love-blue`; set
+`HYPRCURSOR_THEME` to that name (and `HYPRCURSOR_SIZE=32`) in your session
+environment.
 
 ## Rebuilding
 
